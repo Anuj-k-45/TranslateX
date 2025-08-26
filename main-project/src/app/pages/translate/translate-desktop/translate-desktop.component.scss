@@ -1,0 +1,246 @@
+@use '../../../../theme/breakpoints' as breakpoints;
+
+@media #{breakpoints.$breakpoint-gt-xs} {
+  .container::before {
+    background-color: var(--app-tinted-background-color);
+    border-bottom: 1px solid var(--app-divider-color);
+    content: '';
+    display: block;
+    height: 106px;
+    width: 100%;
+    position: absolute;
+    z-index: -1;
+    left: 0;
+  }
+}
+
+.header-button{
+  padding-right: 250px;
+}
+
+.container {
+  transition: 0.6s all cubic-bezier(0.4, 0, 0.2, 1);
+
+  @media #{breakpoints.$breakpoint-gt-md} {
+    padding: 48px;
+    padding-top: 0;
+  }
+
+  #input-mode-group {
+    height: 68px;
+    font-family: 'Google Sans', Roboto, Arial, sans-serif;
+    align-items: center;
+    display: flex;
+    gap: 0.5em;
+
+    @media #{breakpoints.$breakpoint-lt-lg} {
+      padding: 0 12px;
+    }
+
+    @media #{breakpoints.$breakpoint-lt-sm} {
+      display: none;
+    }
+  }
+
+  #translation-card {
+    background-color: white;
+    width: 100%;
+    height: 100%;
+    transition: 0.6s width cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 2px 0 rgb(254, 254, 254);
+
+    @media (prefers-color-scheme: dark) {
+      background-color: #101010;
+    }
+
+    @media #{breakpoints.$breakpoint-gt-xs} {
+      box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    @media #{breakpoints.$breakpoint-gt-md} {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    app-language-selectors {
+      border-bottom: 1px solid var(--app-divider-color);
+    }
+  }
+}
+
+ntkme-github-button {
+  margin: 0 8px;
+}
+
+#version {
+  cursor: help;
+  font-family: monospace;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;  /* logo left, buttons right */
+  align-items: center;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Hover effects */
+.nav-btn:hover {
+  filter: brightness(1.2);      /* makes it pop */
+  transform: scale(1.05);       /* slight zoom */
+  transition: all 0.2s ease-in-out;
+}
+
+/* filepath: /Users/raman/Desktop/project/src/app/pages/translate/translate-desktop/translate-desktop.component.scss */
+.toggle-btn {
+  margin: 16px 0;
+  font-size: 16px;
+  --background: #007bff; /* Blue background */
+  --color: #fff; /* White text */
+  border-radius: 16px;
+}
+
+.input-box {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #101010;
+  background-color: #f9f9f9;
+}
+
+.canceltranscribe {
+  margin: 16px 0;
+  font-size: 16px;
+  --background: #a11414; /* Blue background */
+  --color: #fff; /* White text */
+  border-radius: 16px;
+}
+
+.video-modal {
+  margin-left: 50%;
+}
+
+
+.video-window-modal {
+  --width: 500px;
+  --height: auto;
+  --border-radius: 10px;
+  --box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+
+  position: fixed;
+  top: 100px;   /* initial window position */
+  left: 100px;
+  margin: 0;
+  transition: transform 0.05s linear;
+}
+
+.video-window-modal::part(content) {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* draggable title bar */
+.window-header {
+  cursor: grab;
+  user-select: none;
+}
+.window-header:active {
+  cursor: grabbing;
+}
+
+/* video preview style */
+.video-preview {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.video-preview video {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Make backdrop lighter and less opaque */
+.video-window-modal::part(backdrop) {
+  background: rgba(0, 0, 0, 0.2);  /* lighter background */
+  backdrop-filter: blur(2px);      /* optional: blur effect */
+}
+
+/* Style the floating window (modal content) */
+.video-window-modal {
+  --width: 700px;       /* increase modal size */
+  --height: 500px;      /* fixed bigger height */
+  --border-radius: 12px;
+  --box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+
+  position: fixed;
+  top: 80px;   /* initial position */
+  left: 80px;
+  margin: 0;
+}
+
+.video-window-modal::part(content) {
+  border-radius: 12px;
+  background: #fff;  /* make sure modal content is clear */
+  overflow: hidden;
+}
+
+
+.video-window-modal {
+  --width: 700px;
+  --height: 600px;
+  --border-radius: 12px;
+}
+
+.window-header {
+  cursor: move;
+}
+
+.video-preview {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.transcript-box {
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #f9f9f9;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.loader-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+  z-index: 9999;
+  color: #101010;
+}
+
+.loader-overlay ion-spinner {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.loading-circle {
+  color: #007bff;
+}
